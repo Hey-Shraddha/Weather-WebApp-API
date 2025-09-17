@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Forecast App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-sky-500 to-indigo-600 min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl p-6 max-w-md w-full">
+    <h1 class="text-2xl font-bold text-center mb-4 text-gray-800">Weather Forecast</h1>
+    
+    <!-- Search box -->
+    <div class="flex mb-6">
+      <input id="cityInput" type="text" placeholder="Enter city name"
+        class="flex-grow p-2 rounded-l-lg border border-gray-300 focus:outline-none">
+      <button id="searchBtn"
+        class="bg-indigo-500 text-white px-4 py-2 rounded-r-lg hover:bg-indigo-600">Search</button>
+    </div>
+
+    <!-- Unit toggle -->
+    <div class="flex justify-center items-center mb-4 space-x-2">
+      <label class="text-gray-700 font-medium">°C</label>
+      <label class="relative inline-flex items-center cursor-pointer">
+        <input type="checkbox" id="unitToggle" class="sr-only peer">
+        <div
+          class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:bg-indigo-500
+                 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 
+                 after:border after:rounded-full after:h-5 after:w-5 after:transition-all
+                 peer-checked:after:translate-x-full">
+        </div>
+      </label>
+      <label class="text-gray-700 font-medium">°F</label>
+    </div>
+
+    <!-- Weather card -->
+    <div id="weatherCard" class="text-center hidden">
+      <h2 id="cityName" class="text-xl font-semibold text-gray-800"></h2>
+      <img id="weatherIcon" class="mx-auto my-3 w-20 h-20" alt="Weather icon">
+      <p id="condition" class="text-lg text-gray-600"></p>
+      <p id="temp" class="text-3xl font-bold text-gray-900 my-2"></p>
+      <p id="details" class="text-gray-600"></p>
+      <p id="aqi" class="text-gray-600 mt-2"></p>
+    </div>
+
+    <!-- Error -->
+    <p id="errorMsg" class="text-center text-red-500 mt-4 hidden"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
